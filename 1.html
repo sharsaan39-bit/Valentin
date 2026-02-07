@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 🌹</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(to bottom,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.page{
+  display:none;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  text-align:center;
+  max-width:320px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.page.active{
+  display:block;
+}
+
+h1{ color:#e60026; }
+
+p{ color:#444; font-size:16px; }
+
+.tap{
+  margin-top:20px;
+  color:#e60026;
+  animation:blink 1.5s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:1;}
+  50%{opacity:0.4;}
+}
+
+/* Floating rose */
+.float{
+  font-size:50px;
+  animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+/* JUMPING ROSE */
+.jump{
+  font-size:60px;
+  animation:jumpIn 1.2s ease-out forwards;
+}
+
+@keyframes jumpIn{
+  0%{transform:translateY(200px) scale(0.3); opacity:0;}
+  60%{transform:translateY(-20px) scale(1.1); opacity:1;}
+  100%{transform:translateY(0) scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" onclick="nextPage()">
+  <div class="float">🌹</div>
+  <h1>Happy Valentine’s Day</h1>
+  <p>
+    Ee rose njan ninakk thrnn 🌹 <br>
+    Ente smile-inte reason nee aanu 😄 <br>
+    Always njan ninte koode undaavum ❤️
+  </p>
+  <div class="tap">Tap to continue ➜</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" onclick="nextPage()">
+  <div class="float">🌹🌹</div>
+  <h1>Just One Thing…</h1>
+  <p>
+    Nee ente life-il undenkil <br>
+    ellam perfect aanu 😌❤️
+  </p>
+  <div class="tap">Tap to continue ➜</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="jump">🌹</div>
+  <h1>For You ❤️</h1>
+  <p>
+    Ee rose full heart-ode njan ninakk aanu thrnnth nte lekshmieeee 🌹<br>
+    Nee ente special person aanu 😘
+  </p>
+</div>
+
+<script>
+let page=0;
+const pages=document.querySelectorAll('.page');
+
+function nextPage(){
+  if(page<pages.length-1){
+    pages[page].classList.remove('active');
+    page++;
+    pages[page].classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
